@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128" role="img">
+  <title>Quack Format</title>
+  <defs>
+    <linearGradient id="tile" x2="0.35" y2="1">
+      <stop stop-color="#29344d"/>
+      <stop offset="1" stop-color="#101421"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0.2" y1="0" x2="0.7" y2="1">
+      <stop stop-color="#8bffdf"/>
+      <stop offset="1" stop-color="#43c8ab"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="31" fill="url(#tile)" stroke="#404a64" stroke-width="2"/>
+  <path d="M27 33H64 M46 53H67 M46 74H100 M27 94H78" stroke="url(#ink)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M93 16C97 36 99 37 116 41C99 45 97 46 93 66C89 46 87 45 70 41C87 37 89 36 93 16Z" fill="#fff8b6"/>
+</svg>

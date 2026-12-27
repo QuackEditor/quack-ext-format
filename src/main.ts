@@ -1,16 +1,9 @@
-import { commands, documents, ui } from "quack"
-import { countWords } from "./words"
+import { commands } from 'quack'
 
+// The editor owns applying edits to the captured revision, even on Save All.
+// Keep provider order, file patterns and every executable visible in quack.json.
 export function activate(): void {
-  commands.register("count", {
-    async run({ signal }) {
-      const doc = await documents.active()
-      if (!doc) {
-        await ui.notify("Open a file first", "warning")
-        return
-      }
-      const { text } = await documents.read(doc.path, { signal })
-      await ui.notify(`${countWords(text)} words in ${doc.path}`)
-    },
-  })
+  commands.register('document', { run: ctx => ctx.format('document') })
+  commands.register('selection', { run: ctx => ctx.format('selection') })
+  commands.register('toggle', { run: ctx => ctx.format('toggleOnSave') })
 }
