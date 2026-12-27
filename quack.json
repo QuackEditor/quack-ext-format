@@ -1,20 +1,54 @@
 {
   "$schema": "./.quack/manifest.schema.json",
-  "id": "example.my-extension",
-  "name": "Word Count",
-  "version": "0.1.1",
-  "description": "Count the words in the current document, including unsaved edits.",
+  "id": "quack.format",
+  "name": "Quack Format",
+  "version": "0.1.0",
+  "description": "Format a file or selection with project settings. Enable format on save by file type.",
   "author": "QuackEditor",
   "license": "MIT",
-  "categories": ["Writing", "Productivity"],
-  "icon": "assets/word-count.png",
-  "screenshots": ["assets/word-count-notice.png"],
-  "api": 1,
+  "categories": ["Formatting", "Productivity"],
+  "icon": "assets/format.png",
+  "screenshots": ["assets/format-draft-2x.png"],
+  "api": 2,
   "main": "src/main.ts",
   "commands": {
-    "count": { "title": "Count Words" }
+    "document": { "title": "Format Document", "shortcut": "Alt+Shift+F" },
+    "selection": { "title": "Format Selection", "shortcut": "Ctrl+Alt+K F" },
+    "toggle": { "title": "Toggle Format on Save for This File Type" }
   },
   "permissions": {
-    "documents": "read"
+    "formatters": [
+      {
+        "name": "dprint",
+        "files": [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".json", ".jsonc", ".md", ".mdx", ".toml", ".html", ".css", ".scss", ".vue", ".svelte", ".astro", ".yaml", ".yml", ".graphql"],
+        "command": ["dprint", "fmt", "--stdin", "{path}"],
+        "config": ["dprint.json", "dprint.jsonc", ".dprint.json", ".dprint.jsonc"],
+        "local": true
+      },
+      {
+        "name": "Prettier",
+        "files": [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".json", ".jsonc", ".md", ".mdx", ".html", ".css", ".less", ".scss", ".vue", ".svelte", ".astro", ".yaml", ".yml", ".graphql", ".gql"],
+        "command": ["prettier", "--stdin-filepath", "{path}"],
+        "config": ["package.json#prettier", ".prettierrc", ".prettierrc.json", ".prettierrc.json5", ".prettierrc.yaml", ".prettierrc.yml", ".prettierrc.toml", ".prettierrc.js", ".prettierrc.cjs", ".prettierrc.mjs", ".prettierrc.ts", ".prettierrc.cts", ".prettierrc.mts", "prettier.config.js", "prettier.config.cjs", "prettier.config.mjs", "prettier.config.ts", "prettier.config.cts", "prettier.config.mts"],
+        "local": true,
+        "range": ["--range-start", "{start}", "--range-end", "{end}"]
+      },
+      {
+        "name": "Biome",
+        "files": [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".json", ".jsonc", ".css", ".graphql"],
+        "command": ["biome", "format", "--stdin-file-path={path}"],
+        "config": ["biome.json", "biome.jsonc"],
+        "local": true
+      },
+      { "name": "gofmt", "files": [".go"], "command": ["gofmt"], "fragment": true },
+      { "name": "Ruff", "files": [".py", ".pyi"], "command": ["ruff", "format", "--stdin-filename", "{path}", "-"], "range": ["--range", "{first}-{last}:999999"] },
+      { "name": "rustfmt", "files": [".rs"], "command": ["rustfmt", "--emit", "stdout"] },
+      {
+        "name": "clang-format",
+        "files": [".c", ".cc", ".cpp", ".cxx", ".m", ".mm", ".h", ".hpp", ".hxx", ".hh", ".cu", ".cuh", ".java", ".proto"],
+        "command": ["clang-format", "--assume-filename={path}"],
+        "range": ["--offset={startByte}", "--length={length}"]
+      }
+    ]
   }
 }

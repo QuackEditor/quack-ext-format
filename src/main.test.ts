@@ -1,17 +1,13 @@
-import { assert, editor, run, test } from "quack/test"
-import { countWords } from "./words"
+import { assert, editor, run, test } from 'quack/test'
 
-test("counts the words of the current document", async () => {
-  editor.setDocument("notes.txt", "one two\nthree")
-  await run("count")
-  assert.equal(editor.notices[0]?.text, "3 words in notes.txt")
-})
-
-test("asks for a file when none is open", async () => {
-  await run("count")
-  assert.equal(editor.notices[0]?.level, "warning")
-})
-
-test("ignores extra spaces", () => {
-  assert.equal(countWords("  a   b "), 2)
-})
+for (const [command, action] of [['document', 'document'], ['selection', 'selection'], ['toggle',
+  'toggleOnSave']] as const)
+{
+  test(command, async () => {
+    editor.setDocument('src/cart.ts', 'const price=10')
+    await run(command)
+    assert.equal(editor.formats, [action])
+    assert.equal(editor.executed, [])
+    assert.equal(editor.ran, [])
+  })
+}
