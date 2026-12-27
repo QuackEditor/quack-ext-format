@@ -8,13 +8,13 @@ Format the draft in your editor. Use a package’s own formatter when it has one
 
 ## Install
 
-**In development.** Use a local build of [Quack](https://github.com/QuackEditor/quack) with extension API 2 and its matching `quack-ext`. The extension runs in local projects.
+Use [Quack 0.36.0](https://github.com/QuackEditor/Quack/releases/tag/v0.36.0) or later with a local project. Quack Format requires extension API 2.
 
-1. Clone the repository with `git clone https://github.com/QuackEditor/quack-ext-format.git`.
-2. Open a project in Quack. In the command palette (`Ctrl+Shift+P`), choose **Extensions: Load Folder** and select `quack-ext-format`.
-3. Search for **Quack Format** in the palette. Review the permissions the first time you run a command in this project.
+1. Open **Settings → Extensions**, search for **Quack Format** (`quack.format`) and choose **Install**.
+2. Open the command palette with `Ctrl+Shift+P` and type **Quack Format**.
+3. Choose a command and review the permissions the first time you use it in each project.
 
-After the directory release, search **Settings → Extensions** for **Quack Format** (`quack.format`) and choose **Install**.
+You can also run **Extensions: Install from Git** and paste `https://github.com/QuackEditor/quack-ext-format.git`.
 
 ## Try dprint
 
@@ -71,7 +71,7 @@ The extension declares **formatters**. Quack starts them with your user permissi
 
 ## Develop
 
-From this checkout, with Bun and Quack’s `quack-ext` on your PATH, run the following commands.
+Clone the repository and choose **Extensions: Load Folder** to try local changes. From this checkout, with Bun and Quack’s `quack-ext` on your PATH, run the following commands.
 
 ```sh
 bun install --frozen-lockfile
