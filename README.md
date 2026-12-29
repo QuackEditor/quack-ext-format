@@ -1,6 +1,6 @@
-![Quack Format icon](assets/format.png)
+![Format icon](assets/format.png)
 
-# Quack Format
+# Format
 
 Format the draft in your editor. Use a package’s own formatter when it has one, prefer dprint otherwise, and decide which file types to format on save.
 
@@ -8,10 +8,10 @@ Format the draft in your editor. Use a package’s own formatter when it has one
 
 ## Install
 
-Use [Quack 0.36.0](https://github.com/QuackEditor/Quack/releases/tag/v0.36.0) or later with a local project. Quack Format requires extension API 2.
+Use [Quack 0.36.0](https://github.com/QuackEditor/Quack/releases/tag/v0.36.0) or later with a local project. Format requires extension API 2.
 
-1. Open **Settings → Extensions**, search for **Quack Format** (`quack.format`) and choose **Install**.
-2. Open the command palette with `Ctrl+Shift+P` and type **Quack Format**.
+1. Open **Settings → Extensions**, search for **Format** (`quack.format`) and choose **Install**.
+2. Open the command palette with `Ctrl+Shift+P` and type **Format**.
 3. Choose a command and review the permissions the first time you use it in each project.
 
 You can also run **Extensions: Install from Git** and paste `https://github.com/QuackEditor/quack-ext-format.git`.

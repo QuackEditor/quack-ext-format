@@ -1,7 +1,7 @@
 {
   "$schema": "./.quack/manifest.schema.json",
   "id": "quack.format",
-  "name": "Quack Format",
+  "name": "Format",
   "version": "0.1.0",
   "description": "Format a file or selection with project settings. Enable format on save by file type.",
   "author": "QuackEditor",
